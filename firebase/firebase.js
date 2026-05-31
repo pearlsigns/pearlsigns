@@ -129,7 +129,7 @@ const deleteInquiry = async (id) => {
   try {
     const reqRef = ref(database, 'requests/' + id);
     const snapshot = await get(reqRef)
-    return id
+    return snapshot
     await remove(reqRef);
   } catch (error) {
     console.error('Error removing inquiry:', error.message);
