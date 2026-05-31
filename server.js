@@ -141,7 +141,7 @@ app.post('/firebase/requests/delete', async function (req, res) {
     try {
         const { id } = req.body;
         const data = await firebase.deleteInquiry(id);
-        res.json({ message: "Request deleted successfully!", data : req.body });
+        res.json({ message: "Request deleted successfully!", data : data });
     } catch (error) {
         console.error("Route error deleting Inquiry:", error);
         res.status(500).json({ error: "Failed to delete Inquiry: " + error });

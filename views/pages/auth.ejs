@@ -558,7 +558,7 @@
 
             // Rebuild container interface
 
-            container.innerHTML = processedList.map(item =>  `
+            container.innerHTML = processedList.map(item => `
         <div class="inquiry-card">
             <div class="inquiry-card-header">
                 <strong>Client Name: ${item.name || 'Anonymous'}</strong>
@@ -699,7 +699,11 @@
         async function deleteJob(id) {
             if (!confirm("Are you sure you want to drop this job posting?")) return;
             try {
-                const res = await fetch(`/api/careers/delete`, { body: id, method: 'POST' });
+                const res = await fetch(`/api/careers/delete`, {
+                    body: JSON.stringify({ id: id }), headers: {
+                        'Content-Type': 'application/json' // Tells Express to parse this as JSON
+                    }, method: 'POST'
+                });
                 if (res.ok) fetchAdminJobs();
             } catch (err) {
                 console.error("Error deleting job", err);
