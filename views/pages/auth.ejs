@@ -687,7 +687,7 @@
             document.getElementById('cancel-edit-btn').style.display = "none";
         }
 
-        async function deleteAllJobs(id) {
+        async function deleteAllJobs() {
             if (!confirm("Are you sure you want to drop this job posting?")) return;
             try {
                 const res = await fetch(`/api/careers/deleteAll`, { method: 'POST' });
