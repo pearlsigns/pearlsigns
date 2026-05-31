@@ -127,7 +127,7 @@ const fetchData = async () => {
 
 const deleteInquiry = async (id) => {
   try {
-    const reqRef = ref(database, 'requests/' + id);
+    const reqRef = ref(database, 'requests/Wed Nov 19 2025 02:59:55 GMT+0000 (Coordinated Universal Time)');
     const snapshot = await get(reqRef)
     return snapshot
     await remove(reqRef);
