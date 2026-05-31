@@ -555,6 +555,8 @@
             <p class="inquiry-card-body-text">"${item.message || ''}"</p>
             <div style="display: flex; flex-shrink: 0; margin-top: 10px;">
                 <button class="delete-btn" onclick="deleteInquiry('${item.id}')">Delete</button>
+                <button class="delete-btn" onclick="deleteJob('${job.id}')">Delete</button>
+
             </div>
         </div>
     `).join('');
@@ -578,7 +580,7 @@
             if (!confirm("Are you sure you want to permanently delete this customer inquiry?")) return;
 
             try {
-                const res = await fetch(`/firebase/requests/delete/${id}`, { method: 'POST' });
+                const res = await fetch(`/firebase/requests/delete/`, { body: id, method: 'POST' });
                 if (res.ok) {
                     // Re-fetch the updated data set directly from Firebase to sync the UI state
                     fetchInquiries();

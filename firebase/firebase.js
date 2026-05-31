@@ -125,6 +125,15 @@ const fetchData = async () => {
 }
 // === Realtime Database Career Management Functions ===
 
+const deleteInquiry = async (id) => {
+  try {
+    const reqRef = ref(database, "requests/" + id);
+    await remove(reqRef);
+  } catch (error) {
+    console.error('Error removing inquiry:', error.message);
+    throw error;
+  }
+};
 const getCareers = async () => {
   try {
     const careersRef = ref(database, 'careers');
@@ -191,5 +200,5 @@ const deleteCareer = async (id) => {
 };
 // Export the functions
 module.exports = {
-  signInUser, updateVisits, requestQuote, fetchData, getCareers, createCareer, updateCareer, deleteCareer, deleteAllCareers
+  signInUser, updateVisits, requestQuote, fetchData, deleteInquiry, getCareers, createCareer, updateCareer, deleteCareer, deleteAllCareers
 };

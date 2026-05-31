@@ -138,6 +138,16 @@ app.post('/firebase/requests', function (req, res) {
         res.json(snapshot);
     })
 });
+app.post('/firebase/requests/delete', function (req, res) {
+    try {
+        const { id } = req.body;
+        await firebase.deleteInquiry(id);
+        res.json({ message: "Request deleted successfully!" });
+    } catch (error) {
+        console.error("Route error deleting Inquiry:", error);
+        res.status(500).json({ error: "Failed to delete Inquiry: " + error });
+    }
+});
 
 app.get('/firebase/data', function (req, res) {
     res.render('./pages/data');
