@@ -592,8 +592,11 @@
             if (!confirm("Are you sure you want to permanently delete this customer inquiry?")) return;
 
             try {
-                console.log(id)
-                const res = await fetch(`/firebase/requests/delete`, { body: id, method: 'POST' });
+                const res = await fetch(`/firebase/requests/delete`, {
+                    body: JSON.stringify({ id: id }), headers: {
+                        'Content-Type': 'application/json' // Tells Express to parse this as JSON
+                    }, method: 'POST'
+                });
                 console.log(res.body)
                 if (res.ok) {
                     // Re-fetch the updated data set directly from Firebase to sync the UI state
