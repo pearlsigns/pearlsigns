@@ -138,7 +138,7 @@ app.post('/firebase/requests', function (req, res) {
         res.json(snapshot);
     })
 });
-app.post('/firebase/requests/delete', function (req, res) {
+app.post('/firebase/requests/delete', async function (req, res) {
     try {
         const { id } = req.body;
         await firebase.deleteInquiry(id);
