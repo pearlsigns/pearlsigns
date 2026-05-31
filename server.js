@@ -128,7 +128,6 @@ app.post('/firebase/visit', async function (req, res) {
 app.post('/firebase/quote', function (req, res) {
     firebase.requestQuote(req.body.name, req.body.phone, req.body.service, req.body.message)
     const messagebuilder = "From: " + req.body.name + "\nContact: " + req.body.phone + "\nSubject: " + req.body.service + "\nMessage: " + req.body.message;
-    tw.sendMessage(messagebuilder);
 
     res.json({ "message": "ok" });
 });
@@ -141,8 +140,8 @@ app.post('/firebase/requests', function (req, res) {
 app.post('/firebase/requests/delete', async function (req, res) {
     try {
         const { id } = req.body;
-        await firebase.deleteInquiry(id);
-        res.json({ message: "Request deleted successfully!" });
+        const data = await firebase.deleteInquiry(id);
+        res.json({ message: "Request deleted successfully!", data : data });
     } catch (error) {
         console.error("Route error deleting Inquiry:", error);
         res.status(500).json({ error: "Failed to delete Inquiry: " + error });
