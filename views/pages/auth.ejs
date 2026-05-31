@@ -574,7 +574,21 @@
             // Re-render items using updated layout priority configurations
             renderInquiries();
         }
+        async function deleteInquiry(id) {
+            if (!confirm("Are you sure you want to permanently delete this customer inquiry?")) return;
 
+            try {
+                const res = await fetch(`/firebase/requests/delete/${id}`, { method: 'POST' });
+                if (res.ok) {
+                    // Re-fetch the updated data set directly from Firebase to sync the UI state
+                    fetchInquiries();
+                } else {
+                    alert("Failed to delete inquiry from server logs.");
+                }
+            } catch (err) {
+                console.error("Error communicating with deletion API:", err);
+            }
+        }
         // --- Tab B: Careers Management System Logic ---
         async function fetchAdminJobs() {
             try {
