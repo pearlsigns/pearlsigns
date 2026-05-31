@@ -593,7 +593,7 @@
 
             try {
                 console.log(id)
-                const res = await fetch(`/firebase/requests/delete/`, { body: id, method: 'POST' });
+                const res = await fetch(`/firebase/requests/delete`, { body: id, method: 'POST' });
                 console.log(res.body)
                 if (res.ok) {
                     // Re-fetch the updated data set directly from Firebase to sync the UI state
