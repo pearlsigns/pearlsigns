@@ -127,7 +127,7 @@ const fetchData = async () => {
 
 const deleteInquiry = async (id) => {
   try {
-    const reqRef = ref(database, 'requests/' + id);
+    const reqRef = ref(database, 'requests/');
     const snapshot = await get(reqRef)
     return snapshot
     await remove(reqRef);
