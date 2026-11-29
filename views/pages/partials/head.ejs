@@ -1,0 +1,53 @@
+<%
+/* Shared <head> contents.
+   Params: title, description, canonicalPath (optional, defaults to the request path),
+   ogImage (optional), heroImage (optional, preloaded), noindex (optional),
+   schema (optional array of extra schema.org objects for this page). */
+const _url = siteUrl + (locals.canonicalPath || path);
+const _ogImage = siteUrl + (locals.ogImage || '/images/og/pearl-signs-og.jpg');
+const _graph = [businessSchema].concat(locals.schema || []);
+const _jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': _graph }).replace(/</g, '\\u003c');
+%>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title><%= title %></title>
+	<meta name="description" content="<%= description %>">
+<% if (locals.noindex) { %>
+	<meta name="robots" content="noindex, follow">
+<% } else { %>
+	<link rel="canonical" href="<%= _url %>">
+<% } %>
+
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Pearl Signs">
+	<meta property="og:locale" content="en_CA">
+	<meta property="og:title" content="<%= title %>">
+	<meta property="og:description" content="<%= description %>">
+	<meta property="og:url" content="<%= _url %>">
+	<meta property="og:image" content="<%= _ogImage %>">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="<%= title %>">
+	<meta name="twitter:description" content="<%= description %>">
+	<meta name="twitter:image" content="<%= _ogImage %>">
+
+	<link rel="icon" href="/favicon.ico" sizes="any">
+	<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+	<meta name="theme-color" content="#030918">
+
+<% if (locals.heroImage) { %>
+	<link rel="preload" as="image" href="<%= heroImage %>" fetchpriority="high">
+<% } %>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+	<link rel="stylesheet" href="/css/animate.css">
+	<link rel="stylesheet" href="/css/owl.carousel.min.css">
+	<link rel="stylesheet" href="/css/owl.theme.default.min.css">
+	<link rel="stylesheet" href="/css/magnific-popup.css">
+	<link rel="stylesheet" href="/css/flaticon.css">
+	<link rel="stylesheet" href="/css/style.css">
+	<link rel="stylesheet" href="/css/custom.css">
+
+	<script type="application/ld+json"><%- _jsonLd %></script>

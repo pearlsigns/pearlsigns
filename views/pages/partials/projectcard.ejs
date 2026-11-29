@@ -1,8 +1,8 @@
-<header>
-    <div class="project">
-        <a href="<%= imgurl %>" class="img image-popup d-flex align-items-center" style="background-image: url('<%= imgurl %>');">
-            <div class="icon d-flex align-items-center justify-content-center mb-5"><span class="fa fa-plus"></span></div>
+<% /* Params: p (an entry from data/projects.js) */ %>
+    <figure class="project">
+        <a href="/images/projects/<%= p.slug %>.webp" class="img image-popup d-flex align-items-center" title="<%= p.title %> – <%= p.type %>">
+            <img src="/images/projects/thumbs/<%= p.slug %>.webp" alt="<%= p.alt %>" loading="lazy" decoding="async" width="600" height="450">
+            <div class="icon d-flex align-items-center justify-content-center"><span class="fa fa-plus" aria-hidden="true"></span></div>
         </a>
-
-    </div>
-</header>
+        <figcaption><strong><%= p.title %></strong><span><%= p.type %></span></figcaption>
+    </figure>

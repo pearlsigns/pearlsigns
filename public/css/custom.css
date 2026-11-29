@@ -1,0 +1,109 @@
+/* Site-specific overrides loaded after style.css */
+
+/* Hero subtitle inside the home page H1 */
+.hero-subtitle {
+  display: block;
+  margin-top: 12px;
+  font-size: 22px;
+  font-weight: 500;
+  color: #030918;
+  line-height: 1.3;
+  text-transform: none;
+}
+@media (max-width: 991.98px) {
+  .hero-subtitle {
+    font-size: 18px;
+  }
+}
+
+/* Service cards: real <img> instead of CSS background */
+.services-wrap .img {
+  overflow: hidden;
+}
+.services-wrap .img img,
+.project .img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.services-wrap .text h3 {
+  font-weight: 500;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+.services-wrap .text h3 a {
+  color: #000;
+}
+.services-wrap .service-more {
+  font-weight: 500;
+}
+
+/* Project cards */
+.project {
+  margin: 0 0 30px;
+}
+.project .img {
+  position: relative;
+  overflow: hidden;
+}
+.project .img .icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+.project:hover .img .icon {
+  opacity: 1;
+}
+.project figcaption {
+  padding: 10px 2px 0;
+  line-height: 1.3;
+}
+.project figcaption strong {
+  display: block;
+  color: #000;
+}
+.project figcaption span {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Testimonials: initials instead of missing photos */
+.testimony-wrap .user-img-initials {
+  background: #030918;
+  color: #fff;
+  font-weight: 700;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Service detail page */
+.service-detail img.service-hero {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.service-detail ul.service-points {
+  padding-left: 1.2em;
+}
+.service-detail ul.service-points li {
+  margin-bottom: 6px;
+}
+.other-services a {
+  display: inline-block;
+  margin: 0 8px 8px 0;
+  padding: 6px 12px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  color: #000;
+}
+.other-services a:hover {
+  border-color: #C08E44;
+  color: #C08E44;
+}

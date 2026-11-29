@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+	<%- include('./partials/head', {
+		title: 'Page Not Found | Pearl Signs',
+		description: 'The page you were looking for could not be found.',
+		noindex: true
+	}) %>
+</head>
+<body>
+	<%- include('./partials/header', {pageTitle:''}) %>
+
+	<main>
+	<section class="ftco-section">
+		<div class="container text-center">
+			<h1 class="mb-4">Page not found</h1>
+			<p>Sorry, we couldn’t find that page. Try one of these instead:</p>
+			<p>
+				<a href="/" class="btn btn-primary m-1">Home</a>
+				<a href="/services" class="btn btn-primary m-1">Services</a>
+				<a href="/projects" class="btn btn-primary m-1">Projects</a>
+				<a href="/contact" class="btn btn-primary m-1">Contact</a>
+			</p>
+		</div>
+	</section>
+	</main>
+
+	<%- include('./partials/footer') %>
+
+	<%- include('./partials/scripts') %>
+</body>
+</html>

@@ -1,40 +1,36 @@
-<header>
     <div class="form-group">
         <input id="submitRequest" type="submit" value="Request A Quote" class="btn btn-primary py-3 px-4">
     </div>
 
     <script>
-        document.getElementById('submitRequest').addEventListener('click', async () => {
-            const authButton = document.getElementById('submitRequest');
-            const name = document.getElementById('fname').value + document.getElementById('lname').value;
-            const phone = document.getElementById('phone').value;
-            const message = document.getElementById('message').value;
+        document.getElementById('submitRequest').addEventListener('click', async (event) => {
+            event.preventDefault();
+            const button = document.getElementById('submitRequest');
+            const name = (document.getElementById('quoteFname').value + ' ' + document.getElementById('quoteLname').value).trim();
+            const phone = document.getElementById('quotePhone').value;
+            const message = document.getElementById('quoteMessage').value;
 
-            console.log(name)
-            console.log(phone)
             // Disable the button to prevent multiple clicks
-            authButton.disabled = true;
-            authButton.value = "Authenticating...";
+            button.disabled = true;
+            button.value = "Sending...";
             try {
                 const payload = {'name': name, 'phone':phone, 'service':'Sign Making', 'message':message};
-                const response = await fetch('/firebase/quote', {
-                    method: 'POST', // Use POST since /auth is a POST endpoint
+                await fetch('/firebase/quote', {
+                    method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
                 });
-
             } catch (error) {
-                console.error('Error calling /auth:', error);
+                console.error('Error sending quote request:', error);
             }
-            authButton.value = "Success!";
+            button.value = "Success!";
             setTimeout(() => {
-                document.getElementById('fname').value = ""; 
-                document.getElementById('lname').value = "";
-                document.getElementById('phone').value = "";
-                document.getElementById('message').value = "";
-                authButton.disabled = false;
-                authButton.value = "Request A Quote ";
+                document.getElementById('quoteFname').value = "";
+                document.getElementById('quoteLname').value = "";
+                document.getElementById('quotePhone').value = "";
+                document.getElementById('quoteMessage').value = "";
+                button.disabled = false;
+                button.value = "Request A Quote";
             }, 2000)
         });
     </script>
-</header>
