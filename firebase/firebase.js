@@ -58,15 +58,29 @@ const requestQuoteOld = (name, phone, service, message) => {
   }
 };
 
+// Escape user input before putting it into the HTML email
+const escapeHtml = (value) => String(value == null ? '' : value)
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;')
+  .replace(/'/g, '&#39;');
+
 // ✅ UPDATED requestQuote function
-const requestQuote = async (name, phone, service, message) => {
+const requestQuote = async (rawName, rawPhone, rawService, rawMessage) => {
   try {
     const date = new Date().toString();
     const quotesRef = ref(database, 'requests/' + uuidv4());
-    const entry = { name, phone, service, message, date };
+    const entry = { name: rawName || '', phone: rawPhone || '', service: rawService || '', message: rawMessage || '', date };
 
     // Save to Firebase
     await set(quotesRef, entry);
+
+    const name = escapeHtml(entry.name);
+    const phone = escapeHtml(entry.phone);
+    const service = escapeHtml(entry.service);
+    const message = escapeHtml(entry.message).replace(/\n/g, '<br>');
+    const now = escapeHtml(date);
 
     // Send email notification
     const emailBody = `
@@ -107,7 +121,7 @@ const requestQuote = async (name, phone, service, message) => {
 
     // change recipient as needed
     await sendEmail(
-      `New Quote Request from ${name}`,
+      `New Quote Request from ${entry.name.replace(/[\r\n]+/g, ' ')}`,
       emailBody
     );
 

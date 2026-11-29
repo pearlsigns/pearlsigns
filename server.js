@@ -44,6 +44,11 @@ app.use(function (req, res, next) {
 app.listen(PORT)
 console.log("App started on " + PORT)
 
+// Log stray promise rejections instead of letting them crash the whole server.
+process.on('unhandledRejection', function (reason) {
+    console.error('Unhandled promise rejection:', reason);
+});
+
 
 // *** Admin session handling ***
 // A random token is issued as an HttpOnly cookie after a successful Firebase sign-in,
@@ -217,9 +222,14 @@ app.post('/firebase/auth', async function (req, res) {
     res.json({ "user": uid });
 });
 
-app.post('/firebase/quote', function (req, res) {
-    firebase.requestQuote(req.body.name, req.body.phone, req.body.service, req.body.message)
-    res.json({ "message": "ok" });
+app.post('/firebase/quote', async function (req, res) {
+    try {
+        await firebase.requestQuote(req.body.name, req.body.phone, req.body.service, req.body.message);
+        res.json({ "message": "ok" });
+    } catch (error) {
+        console.error("Route error saving quote request:", error);
+        res.status(500).json({ error: "Failed to send request" });
+    }
 });
 
 app.post('/firebase/requests', requireAdmin, function (req, res) {

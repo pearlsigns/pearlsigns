@@ -114,15 +114,23 @@
 			// Disable the button to prevent multiple clicks
 			button.disabled = true;
 			button.value = "Sending Message...";
+			let ok = false;
 			try {
 				const payload = {'name': name, 'phone':phone, 'service':service, 'message':message};
-				await fetch('/firebase/quote', {
+				const response = await fetch('/firebase/quote', {
 					method: 'POST',
 					headers: { 'Content-Type': 'application/json' },
 					body: JSON.stringify(payload)
 				});
+				ok = response.ok;
 			} catch (error) {
 				console.error('Error sending message:', error);
+			}
+			if (!ok) {
+				button.disabled = false;
+				button.value = "Send Message";
+				window.alert("Sorry, your message couldn't be sent. Please try again or call us at <%= business.phoneDisplay %>.");
+				return;
 			}
 			button.value = "Success!";
 			setTimeout(() => {
