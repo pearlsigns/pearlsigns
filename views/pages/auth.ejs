@@ -535,18 +535,20 @@
                 return;
             }
 
-            // Copy and explicitly sort by timestamp metrics
+            // Copy and sort by submission time. Newer records store the time in `date`;
+            // older records only have it as their database key. Records with no
+            // readable date always go to the end, whichever direction is selected.
             let processedList = [...allInquiries];
             processedList.sort((a, b) => {
+                const timeA = inquiryTime(a);
+                const timeB = inquiryTime(b);
 
-                const dateA = a.date ? new Date(a.date) : a.id;
-                const dateB = b.date ? new Date(b.date) : b.id;
+                if (timeA === null && timeB === null) return String(a.id).localeCompare(String(b.id));
+                if (timeA === null) return 1;
+                if (timeB === null) return -1;
+                if (timeA === timeB) return String(a.id).localeCompare(String(b.id));
 
-                if (inquiriesSortNewest) {
-                    return dateB > dateA ? 1 : -1;
-                } else {
-                    return dateA > dateB ? 1 : -1;
-                }
+                return inquiriesSortNewest ? timeB - timeA : timeA - timeB;
             });
 
             // Rebuild container interface
@@ -565,6 +567,17 @@
             </div>
         </div>
     `).join('');
+        }
+
+        // Returns the inquiry's submission time in milliseconds, or null if it has no valid date.
+        function inquiryTime(item) {
+            const candidates = [item.date, item.id];
+            for (const value of candidates) {
+                if (typeof value !== 'string' || value.trim() === '') continue;
+                const time = Date.parse(value);
+                if (!Number.isNaN(time)) return time;
+            }
+            return null;
         }
 
         function toggleInquiriesSort() {
