@@ -213,7 +213,105 @@ const deleteCareer = async (id) => {
     throw error;
   }
 };
+// === Attendance (time clock) ===
+// Stored under /attendance: punches, employees, overrides, adjustments, imports, settings.
+
+const getAttendance = async () => {
+  const snapshot = await get(ref(database, 'attendance'));
+  return snapshot.exists() ? snapshot.val() : {};
+};
+
+const getAttendancePunchKeys = async () => {
+  const snapshot = await get(ref(database, 'attendance/punches'));
+  return new Set(snapshot.exists() ? Object.keys(snapshot.val()) : []);
+};
+
+// Writes all new punches, any new employees and the import record in one atomic update.
+const importAttendance = async (parsed, fileName) => {
+  const existingKeys = await getAttendancePunchKeys();
+  const employeesSnap = await get(ref(database, 'attendance/employees'));
+  const employees = employeesSnap.exists() ? employeesSnap.val() : {};
+  const importId = uuidv4();
+  const updates = {};
+  let added = 0;
+  let from = null;
+  let to = null;
+
+  parsed.punches.forEach((p) => {
+    if (existingKeys.has(p.key)) return;
+    updates[`punches/${p.key}`] = { enNo: p.enNo, name: p.name, ts: p.ts, importId };
+    added++;
+    if (!from || p.ts < from) from = p.ts;
+    if (!to || p.ts > to) to = p.ts;
+  });
+  parsed.employees.forEach((e) => {
+    if (!employees[e.enNo]) updates[`employees/${e.enNo}`] = { name: e.name };
+  });
+  updates[`imports/${importId}`] = {
+    fileName: fileName || 'upload', importedAt: Date.now(),
+    added, skippedExisting: parsed.punches.length - added, from, to
+  };
+
+  await update(ref(database, 'attendance'), updates);
+  return { importId, added, skippedExisting: parsed.punches.length - added };
+};
+
+// Removes the punches that a given import added (punches it skipped are untouched).
+const undoAttendanceImport = async (importId) => {
+  const snapshot = await get(ref(database, 'attendance/punches'));
+  const updates = {};
+  let removed = 0;
+  if (snapshot.exists()) {
+    const punches = snapshot.val();
+    Object.keys(punches).forEach((key) => {
+      if (punches[key] && punches[key].importId === importId) {
+        updates[`punches/${key}`] = null;
+        removed++;
+      }
+    });
+  }
+  updates[`imports/${importId}`] = null;
+  await update(ref(database, 'attendance'), updates);
+  return { removed };
+};
+
+const setAttendanceOverride = async (key, value) => {
+  await set(ref(database, `attendance/overrides/${key}`), value);
+};
+
+const deleteAttendanceOverride = async (key) => {
+  await remove(ref(database, `attendance/overrides/${key}`));
+};
+
+const addAttendanceAdjustment = async (value) => {
+  const id = uuidv4();
+  await set(ref(database, `attendance/adjustments/${id}`), { ...value, createdAt: Date.now() });
+  return id;
+};
+
+const deleteAttendanceAdjustment = async (id) => {
+  await remove(ref(database, `attendance/adjustments/${id}`));
+};
+
+const setAttendanceDeduction = async (id, value) => {
+  await set(ref(database, `attendance/deductions/${id}`), { ...value, updatedAt: Date.now() });
+};
+
+const deleteAttendanceDeduction = async (id) => {
+  await remove(ref(database, `attendance/deductions/${id}`));
+};
+
+const updateAttendanceEmployee = async (enNo, value) => {
+  await update(ref(database, `attendance/employees/${enNo}`), value);
+};
+
+const setAttendanceSettings = async (value) => {
+  await set(ref(database, 'attendance/settings'), value);
+};
+
 // Export the functions
 module.exports = {
-  signInUser, updateVisits, requestQuote, fetchData, deleteInquiry, getCareers, createCareer, updateCareer, deleteCareer, deleteAllCareers
+  signInUser, updateVisits, requestQuote, fetchData, deleteInquiry, getCareers, createCareer, updateCareer, deleteCareer, deleteAllCareers,
+  getAttendance, getAttendancePunchKeys, importAttendance, undoAttendanceImport, setAttendanceOverride, deleteAttendanceOverride,
+  addAttendanceAdjustment, deleteAttendanceAdjustment, setAttendanceDeduction, deleteAttendanceDeduction, updateAttendanceEmployee, setAttendanceSettings
 };

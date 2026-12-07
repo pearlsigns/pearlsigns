@@ -16,7 +16,13 @@ app.set('trust proxy', true);
 app.set('view engine', 'ejs');
 
 app.use(compression());
-app.use(express.json());
+// Default 100kb JSON limit everywhere except the attendance API, which accepts
+// larger time-clock files (and parses them only after checking the admin session).
+const defaultJson = express.json();
+app.use(function (req, res, next) {
+    if (req.path.startsWith('/api/attendance/')) return next();
+    defaultJson(req, res, next);
+});
 app.use(favicon(__dirname + '/public/images/favicon.ico', { maxAge: '30d' }));
 
 // Static files. Images are renamed whenever they change, so they can be cached longer.
@@ -29,6 +35,13 @@ app.use(express.static('public', {
         }
     }
 }));
+
+// Browser build of ExcelJS, used by the admin dashboard's Excel export (loaded only on demand).
+const EXCELJS_PATH = require.resolve('exceljs/dist/exceljs.min.js');
+app.get('/vendor/exceljs.min.js', function (req, res) {
+    res.setHeader('Cache-Control', 'public, max-age=2592000');
+    res.sendFile(EXCELJS_PATH);
+});
 
 // Values available to every template.
 app.use(function (req, res, next) {
@@ -232,10 +245,13 @@ app.post('/firebase/quote', async function (req, res) {
     }
 });
 
-app.post('/firebase/requests', requireAdmin, function (req, res) {
-    firebase.fetchData().then((snapshot) => {
-        res.json(snapshot);
-    })
+app.post('/firebase/requests', requireAdmin, async function (req, res) {
+    try {
+        res.json(await firebase.fetchData());
+    } catch (error) {
+        console.error("Route error loading inquiries:", error);
+        res.status(500).json({ error: "Failed to load inquiries: " + error.message });
+    }
 });
 app.post('/firebase/requests/delete', requireAdmin, async function (req, res) {
     try {
@@ -251,6 +267,9 @@ app.post('/firebase/requests/delete', requireAdmin, async function (req, res) {
 app.get('/firebase/data', noindex, function (req, res) {
     res.render('./pages/data');
 });
+
+// Attendance (time clock) admin API
+require('./attendance/routes')(app, firebase, requireAdmin);
 
 // 404 for anything else
 app.use(function (req, res) {

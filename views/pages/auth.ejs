@@ -27,7 +27,7 @@
 
         .container {
             width: 100%;
-            max-width: 1000px;
+            max-width: 1240px;
             margin: 0 auto;
         }
 
@@ -352,6 +352,73 @@
             font-weight: bold;
             text-transform: uppercase;
         }
+        /* --- Tab C: Attendance --- */
+        .att-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; margin-bottom: 20px; background: #fff; }
+        .att-card h3 { font-size: 17px; color: #2d3748; margin-bottom: 10px; }
+        .att-muted { color: #718096; font-size: 14px; margin-bottom: 12px; }
+        .att-small { font-size: 12px; margin: 10px 0 0; }
+        .att-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+        .att-section-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+        .att-section-head h3 { margin: 0; }
+        .att-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 12px 0; }
+        .att-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #4a5568; font-weight: 500; }
+        .att-span-2 { grid-column: span 2; }
+        .att-card input, .att-card select { padding: 8px 10px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px; background: #fff; }
+        .att-card input:focus, .att-card select:focus { outline: none; border-color: #007bff; }
+        .att-btn { background: #fff; border: 1px solid #cbd5e0; padding: 8px 14px; font-size: 14px; border-radius: 6px; cursor: pointer; }
+        .att-btn:hover { background: #f8fafc; border-color: #a0aec0; }
+        .att-btn:disabled { opacity: .5; cursor: not-allowed; }
+        .att-btn-primary { background: #007bff; border-color: #007bff; color: #fff; }
+        .att-btn-primary:hover { background: #0056b3; border-color: #0056b3; }
+        .att-btn-sm { padding: 4px 10px; font-size: 13px; }
+        .att-link { background: none; border: none; color: #007bff; cursor: pointer; font-size: 14px; padding: 0; text-align: left; }
+        .att-link:hover { text-decoration: underline; }
+        .att-table-wrap { overflow-x: auto; margin-top: 10px; }
+        .att-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .att-table th, .att-table td { padding: 8px 10px; border-bottom: 1px solid #edf2f7; text-align: left; white-space: nowrap; vertical-align: middle; }
+        .att-table th { background: #f8fafc; color: #4a5568; font-weight: 600; font-size: 13px; position: sticky; top: 0; }
+        .att-table td.num, .att-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .att-table tfoot td { font-weight: 600; background: #f8fafc; }
+        .att-table tr.att-row-excluded td { color: #a0aec0; text-decoration: line-through; }
+        .att-table tr.att-row-excluded td:last-child, .att-table tr.att-row-excluded td.att-keep { text-decoration: none; }
+        .att-table input[type="number"] { width: 90px; }
+        .att-table input[type="time"] { width: 110px; }
+        .att-days-scroll { max-height: 600px; overflow-y: auto; }
+        .att-badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+        .att-badge-ok { background: #e6f4ea; color: #137333; }
+        .att-badge-missing, .att-badge-odd { background: #fef3c7; color: #92400e; }
+        .att-badge-edited { background: #e0ecff; color: #1d4ed8; }
+        .att-badge-excluded { background: #edf2f7; color: #4a5568; }
+        .att-tag { font-size: 11px; color: #718096; margin-left: 4px; }
+        .att-note { white-space: normal; min-width: 140px; color: #4a5568; font-size: 13px; }
+        .att-edit-row td { background: #f8fafc; }
+        .att-edit-fields { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+        .att-edit-fields label { display: flex; flex-direction: column; font-size: 12px; color: #4a5568; gap: 3px; }
+        .att-preview { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px 14px; font-size: 14px; margin-bottom: 12px; }
+        .att-preview ul { margin: 6px 0 0 18px; }
+        .att-error { color: #c5221f; }
+        .att-help { background: #f0f7ff; border-color: #bcd8f5; }
+        .att-help > summary { cursor: pointer; font-size: 17px; font-weight: 600; color: #1a365d; }
+        .att-help > summary .att-muted { font-size: 13px; font-weight: 400; margin: 0; }
+        .att-help[open] > summary .att-muted { display: none; }
+        .att-help-body { max-width: 760px; margin-top: 12px; font-size: 15px; line-height: 1.6; color: #2d3748; }
+        .att-help-body h4 { font-size: 16px; margin: 20px 0 6px; color: #1a365d; }
+        .att-help-body p { margin: 0 0 10px; }
+        .att-help-body ol, .att-help-body ul { margin: 0 0 10px; padding-left: 22px; }
+        .att-help-body li { margin-bottom: 4px; }
+        .att-help-body code { background: #fff; border: 1px solid #cbd5e0; border-radius: 4px; padding: 0 5px; }
+        .att-details summary { cursor: pointer; color: #2d3748; margin-top: 4px; }
+        .att-details[open] summary { margin-bottom: 8px; }
+        .att-warn { color: #92400e; }
+        .att-dialog { border: none; border-radius: 10px; padding: 24px; width: min(520px, calc(100vw - 32px)); box-shadow: 0 20px 50px rgba(0,0,0,.2); }
+        .att-dialog::backdrop { background: rgba(15, 23, 42, .45); }
+        .att-dialog h3 { font-size: 18px; margin-bottom: 6px; color: #1a202c; }
+        .att-fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px 12px; margin: 12px 0; display: flex; flex-direction: column; gap: 8px; }
+        .att-fieldset legend { font-size: 13px; font-weight: 600; color: #4a5568; padding: 0 4px; }
+        .att-fieldset label { font-size: 14px; color: #2d3748; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .att-fieldset select, .att-fieldset input[type="text"] { padding: 6px 8px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px; flex: 1; min-width: 180px; }
+        .att-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+        @media (max-width: 640px) { .att-span-2 { grid-column: span 1; } #dashboard-container { padding: 16px; } }
     </style>
 </head>
 
@@ -380,6 +447,7 @@
                 <button id="tab-inquiries-btn" class="tab-button active" onclick="switchTab('inquiries')">Customer
                     Inquiries</button>
                 <button id="tab-admin-btn" class="tab-button" onclick="switchTab('admin')">Admin (Careers)</button>
+                <button id="tab-attendance-btn" class="tab-button" onclick="switchTab('attendance')">Attendance</button>
             </div>
 
             <!-- TAB A: INQUIRIES LIST -->
@@ -428,9 +496,293 @@
                     <p>Loading job updates...</p>
                 </div>
             </div>
+
+            <!-- TAB C: ATTENDANCE -->
+            <div id="attendance" class="tab-content">
+                <div class="tab-header-flex">
+                    <h2>Attendance</h2>
+                    <span id="att-status" class="att-muted" role="status"></span>
+                </div>
+
+                <!-- Plain-language help -->
+                <details class="att-card att-help" id="att-help">
+                    <summary>❓ How to use this page <span class="att-muted">(click to open)</span></summary>
+                    <div class="att-help-body">
+                        <p>This page reads the file from your time clock. It works out everyone's hours, breaks, overtime and pay for you.</p>
+
+                        <h4>First time only</h4>
+                        <ol>
+                            <li><strong>Hourly rates:</strong> type each person's rate in the <strong>Rate $/h</strong> column of the Summary. It saves by itself.</li>
+                            <li><strong>Names:</strong> if a name looks wrong, click the little pencil ✎ next to it.</li>
+                            <li><strong>Rules:</strong> open <strong>Calculation settings</strong> at the bottom. It's already set up for Ontario: a 30-minute unpaid break when someone works 5 hours or more, and overtime after 44 hours a week at time and a half. Change these only if your rules are different, then click <strong>Save settings</strong>.</li>
+                        </ol>
+
+                        <h4>Step 1: Upload the time clock file</h4>
+                        <ol>
+                            <li>Take the file off the time clock. It is usually called something like <strong>GLog.txt</strong>.</li>
+                            <li>Click <strong>Choose file</strong> below and pick that file. The page tells you how many punches are new.</li>
+                            <li>Click the green <strong>Upload</strong> button.</li>
+                        </ol>
+                        <p>Uploading the same file twice is fine. Nothing gets counted double. Uploaded the wrong file? Open <strong>Import history</strong> and click <strong>Undo</strong>.</p>
+
+                        <h4>Step 2: Choose the dates</h4>
+                        <p>In the <strong>Filter</strong> box, pick a <strong>Period</strong> such as "Last week". Leave <strong>Employee</strong> on "All employees", or pick one person. For overtime to be right, choose whole weeks.</p>
+
+                        <h4>Step 3: Read the summary</h4>
+                        <ul>
+                            <li><strong>Total hrs</strong>: the hours they get paid for</li>
+                            <li><strong>Regular / Overtime</strong>: normal hours, and hours over 44 in a week</li>
+                            <li><strong>Pay</strong>: what they've earned for the dates you chose</li>
+                        </ul>
+                        <p>Hours are written like a clock: <strong>7:30</strong> means 7 hours 30 minutes. Click a person's name to see only their days.</p>
+
+                        <h4>Step 4: Fix forgotten punches</h4>
+                        <p>If someone forgot to punch in or out, the day is marked <strong>Missing punch</strong> in yellow and counts as <strong>0 hours</strong> until you fix it.</p>
+                        <ol>
+                            <li>In <strong>Daily records</strong>, set <strong>Show days</strong> to "Missing / odd punches".</li>
+                            <li>Click <strong>Edit</strong> on the day, type the correct <strong>In</strong> and <strong>Out</strong> times, then click <strong>Save</strong>.</li>
+                        </ol>
+                        <p>In Edit you can also tick <strong>Exclude this day</strong> so it doesn't count, or click <strong>Undo all changes</strong> to go back to what the time clock said. A day missing completely? Click <strong>+ Add day</strong>.</p>
+
+                        <h4>Step 5: One-time extras or deductions</h4>
+                        <p>Use <strong>Adjustments</strong> for something that happens once. Pick the employee, the date and the type (<strong>Hours</strong> or <strong>Amount $</strong>), then type the <strong>Value</strong>:</p>
+                        <ul>
+                            <li>A normal number <strong>adds</strong>. Example: <code>50</code> adds $50 (a bonus).</li>
+                            <li>A number with a minus sign <strong>takes away</strong>. Example: <code>-0.5</code> takes away half an hour.</li>
+                        </ul>
+
+                        <h4>Step 6: Deductions that repeat</h4>
+                        <p>Use <strong>Default deductions</strong> for things like union dues or a uniform fee. Set it up once and it's taken off automatically.</p>
+                        <ol>
+                            <li>Give it a <strong>Name</strong> and choose who it <strong>Applies to</strong>.</li>
+                            <li>Pick Hours or Amount $, and type how much to take off. Use a normal number, <strong>no</strong> minus sign.</li>
+                            <li>Choose <strong>How often</strong>: every worked day, once a week, or once for the dates you picked.</li>
+                            <li>Click <strong>Add default deduction</strong>.</li>
+                        </ol>
+                        <p>To pause one, untick its <strong>Active</strong> box.</p>
+
+                        <h4>Step 7: Download to Excel</h4>
+                        <p>Click <strong>Export Excel…</strong>, leave the boxes as they are if you're not sure, and click <strong>Download .xlsx</strong>. The file goes to your Downloads folder, ready to open or send to your bookkeeper.</p>
+
+                        <h4>If something looks wrong</h4>
+                        <ul>
+                            <li><strong>0 hours for a day:</strong> they missed a punch. See Step 4.</li>
+                            <li><strong>Pay shows a dash ( — ):</strong> type their hourly rate.</li>
+                            <li><strong>Overtime looks too low:</strong> choose whole weeks.</li>
+                            <li><strong>"Session expired":</strong> refresh the page and log in again.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <!-- Import -->
+                <section class="att-card">
+                    <h3>Import time-clock log</h3>
+                    <p class="att-muted">Choose the GLog file exported from the time clock. Punches already uploaded are skipped, so it's safe to upload the same or a newer, longer file again.</p>
+                    <div class="att-row">
+                        <input type="file" id="att-file" accept=".txt,.csv,.dat,.log,text/plain">
+                        <button id="att-import-btn" class="att-btn att-btn-primary" disabled>Upload</button>
+                    </div>
+                    <div id="att-preview"></div>
+                    <details class="att-details">
+                        <summary>Import history</summary>
+                        <div id="att-imports"></div>
+                    </details>
+                </section>
+
+                <!-- Filters -->
+                <section class="att-card">
+                    <h3>Filter</h3>
+                    <div class="att-grid">
+                        <label>Period
+                            <select id="att-preset">
+                                <option value="all">All time</option>
+                                <option value="this-week">This week</option>
+                                <option value="last-week">Last week</option>
+                                <option value="this-month">This month</option>
+                                <option value="last-month">Last month</option>
+                                <option value="last-30">Last 30 days</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </label>
+                        <label>From <input type="datetime-local" id="att-from"></label>
+                        <label>To <input type="datetime-local" id="att-to"></label>
+                        <label>Employee <select id="att-employee"><option value="">All employees</option></select></label>
+                        <label>Show days
+                            <select id="att-status-filter">
+                                <option value="">All</option>
+                                <option value="ok">Complete</option>
+                                <option value="problem">Missing / odd punches</option>
+                                <option value="edited">Edited</option>
+                                <option value="excluded">Excluded</option>
+                            </select>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- Summary -->
+                <section class="att-card">
+                    <div class="att-section-head">
+                        <h3>Summary</h3>
+                        <div>
+                            <button class="att-btn att-btn-primary" id="att-export-excel">Export Excel…</button>
+                            <button class="att-btn" id="att-export-summary">Export CSV</button>
+                        </div>
+                    </div>
+                    <div class="att-table-wrap" id="att-summary"></div>
+                    <p class="att-muted att-small">Hours are h:mm. Overtime is worked out per week within the selected period, so pick whole weeks for accurate overtime. Click a name to see only that employee.</p>
+                </section>
+
+                <!-- Daily records -->
+                <section class="att-card">
+                    <div class="att-section-head">
+                        <h3>Daily records</h3>
+                        <div>
+                            <button class="att-btn" id="att-add-day">+ Add day</button>
+                            <button class="att-btn" id="att-export-days">Export CSV</button>
+                        </div>
+                    </div>
+                    <div id="att-add-day-form" hidden></div>
+                    <div class="att-table-wrap" id="att-days"></div>
+                </section>
+
+                <!-- Default deductions -->
+                <section class="att-card">
+                    <h3>Default deductions</h3>
+                    <p class="att-muted">Standing deductions that apply automatically, so you don't have to add them every time. Only days that were actually worked count, and excluded days are skipped. Hour deductions come off paid hours before overtime is calculated. Dollar deductions come off pay.</p>
+                    <div class="att-grid">
+                        <label>Name <input type="text" id="att-ded-label" maxlength="60" placeholder="e.g. Union dues, Extra break, Uniform"></label>
+                        <label>Applies to <select id="att-ded-employee"></select></label>
+                        <label>Type
+                            <select id="att-ded-kind">
+                                <option value="hours">Hours</option>
+                                <option value="amount">Amount ($)</option>
+                            </select>
+                        </label>
+                        <label><span id="att-ded-value-label">Hours to deduct</span> <input type="number" id="att-ded-value" min="0" step="0.01" placeholder="0.25"></label>
+                        <label>How often
+                            <select id="att-ded-per">
+                                <option value="day">Every worked day</option>
+                                <option value="week">Once per week worked</option>
+                                <option value="period">Once per period shown</option>
+                            </select>
+                        </label>
+                    </div>
+                    <button class="att-btn att-btn-primary" id="att-ded-save">Add default deduction</button>
+                    <button class="att-btn" id="att-ded-cancel" hidden>Cancel edit</button>
+                    <div class="att-table-wrap" id="att-deductions"></div>
+                </section>
+
+                <!-- Adjustments -->
+                <section class="att-card">
+                    <h3>Adjustments</h3>
+                    <p class="att-muted">One-off changes on a specific date. Add or deduct hours (extra breaks, training, travel) or dollar amounts (bonuses, contributions, deductions). <strong>Value</strong> is the number of hours or dollars, depending on the type. Use a positive number to add and a negative number to deduct, e.g. <code>-0.5</code> takes off half an hour and <code>50</code> adds $50.</p>
+                    <div class="att-grid">
+                        <label>Employee <select id="att-adj-employee"></select></label>
+                        <label>Date <input type="date" id="att-adj-date"></label>
+                        <label>Type
+                            <select id="att-adj-kind">
+                                <option value="hours">Hours</option>
+                                <option value="amount">Amount ($)</option>
+                            </select>
+                        </label>
+                        <label><span id="att-adj-value-label">Value (hours, − to deduct)</span> <input type="number" id="att-adj-value" step="0.01" placeholder="-0.5"></label>
+                        <label class="att-span-2">Note <input type="text" id="att-adj-note" maxlength="300" placeholder="e.g. Unpaid lunch, Union dues, Bonus"></label>
+                    </div>
+                    <button class="att-btn att-btn-primary" id="att-adj-add">Add adjustment</button>
+                    <div class="att-table-wrap" id="att-adjustments"></div>
+                </section>
+
+                <!-- Settings -->
+                <section class="att-card">
+                    <details class="att-details" id="att-settings-details">
+                        <summary><strong>Calculation settings</strong></summary>
+                        <div class="att-grid">
+                            <label>How punches are read
+                                <select id="set-pairing">
+                                    <option value="firstLast">First punch = in, last punch = out</option>
+                                    <option value="pairs">In / out pairs (lunch punches count as breaks)</option>
+                                </select>
+                            </label>
+                            <label>Ignore repeat punches within (min)
+                                <input type="number" id="set-duplicateMinutes" min="0" max="120">
+                            </label>
+                            <label>Unpaid break to deduct (min)
+                                <input type="number" id="set-autoBreakMinutes" min="0" max="240">
+                            </label>
+                            <label>…when the shift is at least (hours)
+                                <input type="number" id="set-autoBreakAfterHours" min="0" max="24" step="0.25">
+                            </label>
+                            <label>Only count time after
+                                <input type="time" id="set-windowStart">
+                            </label>
+                            <label>Only count time before
+                                <input type="time" id="set-windowEnd">
+                            </label>
+                            <label>Round each day to nearest (min, 0 = off)
+                                <input type="number" id="set-roundingMinutes" min="0" max="60">
+                            </label>
+                            <label>Overtime after (hours / week)
+                                <input type="number" id="set-overtimeWeeklyHours" min="0" max="168" step="0.5">
+                            </label>
+                            <label>Overtime pay multiplier
+                                <input type="number" id="set-overtimeMultiplier" min="0" max="5" step="0.05">
+                            </label>
+                            <label>Week starts on
+                                <select id="set-weekStartsOn">
+                                    <option value="0">Sunday</option>
+                                    <option value="1">Monday</option>
+                                </select>
+                            </label>
+                        </div>
+                        <p class="att-muted att-small">The unpaid break is deducted only when no longer break was punched or entered manually. Leave the time window empty to count all hours.</p>
+                        <button class="att-btn att-btn-primary" id="att-settings-save">Save settings</button>
+                    </details>
+                </section>
+
+                <!-- Excel export options -->
+                <dialog id="att-excel-dialog" class="att-dialog" aria-labelledby="att-excel-title">
+                    <form method="dialog" id="att-excel-form">
+                        <h3 id="att-excel-title">Export to Excel</h3>
+                        <p class="att-muted" id="att-excel-scope"></p>
+
+                        <fieldset class="att-fieldset">
+                            <legend>Sheets</legend>
+                            <label><input type="checkbox" name="summary" checked> Summary (one row per employee)</label>
+                            <label><input type="checkbox" name="weekly" checked> Weekly hours &amp; overtime</label>
+                            <label><input type="checkbox" name="daily" checked> Daily records (all employees)</label>
+                            <label><input type="checkbox" name="perEmployee"> A separate daily sheet for each employee</label>
+                            <label><input type="checkbox" name="adjustments" checked> Adjustments &amp; deductions</label>
+                            <label><input type="checkbox" name="punches"> Raw punches</label>
+                            <label><input type="checkbox" name="about" checked> About this report (period &amp; settings)</label>
+                        </fieldset>
+
+                        <fieldset class="att-fieldset">
+                            <legend>Options</legend>
+                            <label>Show hours as
+                                <select name="hoursFormat">
+                                    <option value="hmm">Hours:minutes (7:30)</option>
+                                    <option value="decimal">Decimal hours (7.50)</option>
+                                </select>
+                            </label>
+                            <label><input type="checkbox" name="includePay" checked> Include rates, pay and dollar adjustments</label>
+                            <label><input type="checkbox" name="includeExcluded"> Include excluded days</label>
+                            <label>File name <input type="text" name="fileName" maxlength="100"></label>
+                        </fieldset>
+
+                        <p class="att-error" id="att-excel-error" hidden></p>
+                        <div class="att-dialog-actions">
+                            <button type="button" class="att-btn" id="att-excel-cancel">Cancel</button>
+                            <button type="submit" class="att-btn att-btn-primary" id="att-excel-go">Download .xlsx</button>
+                        </div>
+                    </form>
+                </dialog>
+            </div>
         </div>
     </div>
 
+    <script src="/js/attendance-calc.js"></script>
+    <script src="/js/attendance-export.js"></script>
+    <script src="/js/attendance.js"></script>
     <script>
         // --- Global App State Management ---
         let allInquiries = [];       // Holds raw array of inquiries
@@ -450,6 +802,9 @@
             } else if (tabId === 'admin') {
                 document.getElementById('tab-admin-btn').classList.add('active');
                 fetchAdminJobs();
+            } else if (tabId === 'attendance') {
+                document.getElementById('tab-attendance-btn').classList.add('active');
+                window.Attendance.load();
             }
         }
 
