@@ -22,12 +22,12 @@
             justify-content: center;
             align-items: flex-start;
             color: #333;
-            padding: 40px 20px;
+            padding: 24px;
         }
 
         .container {
             width: 100%;
-            max-width: 1240px;
+            max-width: 1720px;
             margin: 0 auto;
         }
 
@@ -108,7 +108,7 @@
             padding: 30px;
             border-radius: 12px;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-            margin-top: 40px;
+            margin-top: 0;
         }
 
         /* Tab Headers navigation block */
@@ -117,6 +117,7 @@
             border-bottom: 2px solid #edf2f7;
             margin-bottom: 25px;
             gap: 10px;
+            overflow-x: auto;
         }
 
         .tab-button {
@@ -130,6 +131,7 @@
             outline: none;
             border-bottom: 3px solid transparent;
             transition: all 0.2s ease;
+            white-space: nowrap;
         }
 
         .tab-button:hover {
@@ -418,7 +420,25 @@
         .att-fieldset label { font-size: 14px; color: #2d3748; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
         .att-fieldset select, .att-fieldset input[type="text"] { padding: 6px 8px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px; flex: 1; min-width: 180px; }
         .att-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
-        @media (max-width: 640px) { .att-span-2 { grid-column: span 1; } #dashboard-container { padding: 16px; } }
+        @media (max-width: 640px) {
+            body { padding: 8px; }
+            #dashboard-container { padding: 14px 12px; border-radius: 10px; }
+            .tab-navigation { gap: 0; margin-bottom: 16px; }
+            .tab-button { padding: 10px 12px; font-size: 14px; }
+            .tab-content h2 { font-size: 20px; margin-bottom: 0; }
+            .tab-header-flex { flex-wrap: wrap; gap: 6px; }
+            .att-card { padding: 14px 12px; margin-bottom: 14px; }
+            .att-span-2 { grid-column: span 1; }
+            .att-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .att-grid input, .att-grid select { min-width: 0; width: 100%; }
+            .att-grid label:has(input[type="datetime-local"]), .att-grid label:has(input[type="text"]) { grid-column: span 2; }
+            .att-table { font-size: 13px; }
+            .att-table th, .att-table td { padding: 8px 8px; }
+            /* Keep the first column (names / dates) in view while the table scrolls sideways */
+            .att-table th:first-child, .att-table td:first-child { position: sticky; left: 0; z-index: 1; background: #fff; box-shadow: 1px 0 0 #edf2f7; }
+            .att-table thead th:first-child, .att-table tfoot td:first-child { background: #f8fafc; z-index: 2; }
+            .att-help-body { font-size: 14px; }
+        }
     </style>
 </head>
 
@@ -585,7 +605,7 @@
                     <div id="att-preview"></div>
                     <details class="att-details">
                         <summary>Import history</summary>
-                        <div id="att-imports"></div>
+                        <div class="att-table-wrap" id="att-imports"></div>
                     </details>
                 </section>
 
